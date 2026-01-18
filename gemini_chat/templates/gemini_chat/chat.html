@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini Chat</title>
+  <style>
+    body { font-family: system-ui, Arial; max-width: 900px; margin: 24px auto; padding: 0 12px; }
+    .wrap { border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+    .row { display:flex; gap: 8px; margin-top: 12px; }
+    input[type="text"] { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid #ccc; }
+    button { padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    .msg { padding: 10px 12px; border-radius: 10px; margin: 10px 0; white-space: pre-wrap; }
+    .system { background: #fff7e6; }
+    .user { background: #f2f2f2; }
+    .assistant { background: #eef6ff; }
+    .top { display:flex; justify-content: space-between; align-items:center; gap: 12px; }
+    .muted { color:#666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h2 style="margin:0;">Gemini Chat</h2>
+      <div class="muted">Django + OpenAI lib (Gemini OpenAI-compatible endpoint)</div>
+    </div>
+
+    <form method="post" style="margin:0;">
+      {% csrf_token %}
+      <button type="submit" name="clear" value="1">Clear</button>
+    </form>
+  </div>
+
+  <div class="wrap">
+    {% for m in messages %}
+      <div class="msg {{ m.role }}">
+        <b>{{ m.role }}</b><br/>
+        {{ m.content }}
+      </div>
+    {% empty %}
+      <p class="muted">No messages yet.</p>
+    {% endfor %}
+
+    <form method="post" class="row" autocomplete="off">
+      {% csrf_token %}
+      <input type="text" name="message" placeholder="Type a message..." autofocus />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>
